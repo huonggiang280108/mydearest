@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- CUSTOMIZE: Change the page title -->
+  <title>For you &lt;3</title>
+  
+  <!-- CUSTOMIZE: Update the favicon path/filename as needed -->
+  <link rel="icon" type="image/png" href="./assets/favicon.png" sizes="32x32">
+  
+  <!-- Link to your stylesheet - don't change unless you rename style.css -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- CUSTOMIZE: You can add Google Fonts or other resources here -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  
+  <div class="container">
+    <header>
+      <!-- CUSTOMIZE: Change the header text -->
+      <h1>For my dearest &lt;3</h1>
+      
+      <div class="shrink-close-icons">
+        <!-- CUSTOMIZE: Update icon paths/filenames as needed -->
+        <img src="./assets/shrink-icon.png" alt="Shrink Icon" class="shrink-icon" />
+        <img src="./assets/close-icon.png" alt="Close Icon" class="shrink-icon" />
+      </div> 
+    </header>
+    
+    <div class="inner-container">
+      <!-- The image is loaded via CSS from the --image-path-content variable -->
+      <div class="image-content"></div>
+      
+      <!-- CUSTOMIZE: Change the button text -->
+      <button id="main-button">Pull</button>
+      
+      <!-- CUSTOMIZE: Change the final message text -->
+      <div class="final-message">Happy 1 month anni! I love you!</div>
+    </div>
+
+<style>
+
+    .custom-audio {
+      width: 300px;
+      height: 100px;
+      background: #ff7aa2;
+      padding: 4px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 3px; /* khoảng cách giữa các phần */
+      align-items: center;
+    }
+
+    /* Nút play/pause */
+    #playBtn {
+      background: #fff;
+      border-color: #ff3c78;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 24px;
+      color: #ff3c78;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #playBtn:hover {
+      background: #ffe6ef;
+    }
+
+    /* Thanh tiến trình */
+    #seek {
+      width: 100%;
+      appearance: none;
+      height: 6px;
+      border-radius: 4px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    #seek::-webkit-slider-thumb {
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ff3c78;
+      cursor: pointer;
+    }
+
+    /* Thời gian */
+    .time {
+      text-align: center;
+      color: white;
+      font-weight: bold;
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: medium;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="custom-audio">
+    <button id="playBtn">♪</button>
+    <div class="time">
+      <span id="current">0:00</span> / <span id="duration">4:26</span>
+    </div>
+    <input type="range" id="seek" value="0" step="1">
+  </div>
+
+  <audio id="player" src="audio.mp3"></audio>
+
+  <script>
+    const player = document.getElementById("player");
+    const playBtn = document.getElementById("playBtn");
+    const seek = document.getElementById("seek");
+    const current = document.getElementById("current");
+    const duration = document.getElementById("duration");
+
+    function formatTime(sec) {
+      let m = Math.floor(sec / 60);
+      let s = Math.floor(sec % 60);
+      if (s < 10) s = "0" + s;
+      return m + ":" + s;
+    }
+
+    // Play / Pause
+    playBtn.addEventListener("click", () => {
+      if (player.paused) {
+        player.play();
+        playBtn.textContent = "…";
+      } else {
+        player.pause();
+        playBtn.textContent = "♪";
+      }
+    });
+
+    // Khi load nhạc
+    player.addEventListener("loadedmetadata", () => {
+      seek.max = player.duration;
+      duration.textContent = formatTime(player.duration);
+    });
+
+    // Khi update thời gian
+    player.addEventListener("timeupdate", () => {
+      seek.value = player.currentTime;
+      current.textContent = formatTime(player.currentTime);
+    });
+
+    // Kéo thanh seek
+    seek.addEventListener("input", () => {
+      player.currentTime = seek.value;
+    });
+  </script>
+
+   
+  <!-- Link to your JavaScript - don't change unless you rename index.js -->
+  <script src="index.js"></script>
+  
+</body>
+</html>
